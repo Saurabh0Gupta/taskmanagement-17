@@ -1,0 +1,51 @@
+<app-header></app-header>
+<div class="max-w-md mx-auto p-4 bg-white shadow-md rounded-lg">
+  <!-- {{ taskForm.value| json }} -->
+  <form [formGroup]="taskForm" class="space-y-4">
+    <mat-form-field *ngIf="false" class="w-full hidden sm:hidden">
+      <mat-label>id</mat-label>
+      <input matInput formControlName="id" placeholder="Enter task title"  [value]="taskForm.get('id')" />
+      <mat-error *ngIf="taskForm.get('id')?.invalid && taskForm.get('id')?.touched">
+        Title is required.
+      </mat-error>
+    </mat-form-field>
+  <mat-form-field class="w-full">
+      <mat-label>Task Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter task title"  [value]="taskForm.get('title')"/>
+      <mat-error *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+        Title is required.
+      </mat-error>
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>Task Description</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        placeholder="Enter task description"
+        rows="3"
+      ></textarea>
+    </mat-form-field>
+    <mat-form-field class="w-full">
+      <mat-label>Task Status</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="Pending">Pending</mat-option>
+        <mat-option value="In Progress">In Progress</mat-option>
+        <mat-option value="Completed">Completed</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field class="w-full">
+      <mat-label>Due Date</mat-label>
+      <input matInput formControlName="dueDate" [matDatepicker]="picker" />
+      <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+  </form>
+<div class="text-right flex items-center justify-center">
+  <div class="text-right">
+      <button mat-raised-button color="primary" type="submit" (click)="onSubmitj()" class="bg-cyan-800 px-3 py-1 rounded-sm text-white">
+        Submit
+      </button>
+  </div>
+</div>
+</div>

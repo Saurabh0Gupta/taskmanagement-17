@@ -1,0 +1,28 @@
+<div id="nav" class="w-full h-24 bg-cyan-800 flex items-center justify-between p-7 z-10 sticky top-0">
+    <div class="flex items-center justify-between w-full h-full">
+      <h1 class="text-white text-2xl font-bold">Al.Firdaws</h1>
+      <div class="text-white sm:hidden" (click)="OnMenuClick()" *ngIf="isMenuIcon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-align-right"><path d="M21 12H9"/><path d="M21 18H7"/><path d="M21 6H3"/></svg>
+      </div>
+      <div class="text-white sm:hidden" (click)="OnCancelClick()" *ngIf="isCancelOpen">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </div>
+      <div class="sm:block hidden">
+        <ul class="flex items-center justify-center gap-2">
+          <li class="text-white font-semibold hover:bg-white hover:text-cyan-900 px-4 py-2 cursor-pointer"><a routerLink="/addTask">Add Task</a></li>
+          <li class="text-white font-semibold hover:bg-white hover:text-cyan-900 px-4 py-2 cursor-pointer"><a routerLink="/viewTask">View Task</a></li>
+          <li class="text-white font-semibold hover:bg-white hover:text-cyan-900 px-4 py-2 cursor-pointer"><a routerLink="/">Home</a></li>
+        </ul>
+          
+      </div>
+       
+    </div>       
+  </div>
+  <div class="sm:w-1/4 w-2/4 h-auto bg-emerald-400 absolute right-0 z-1 sm:hidden z-10" *ngIf="isMenuOpen">
+    <ul class="h-full py-3 text-center">
+        <li class="py-1 text-white font-bold "><a routerLink="/addTask">Add Task</a></li>
+        <li class="py-1 text-white font-bold "><a routerLink="/viewTask">View</a></li>
+        <li class="py-1 text-white font-bold "><a routerLink="/">Home</a></li>
+        <!-- <li class="py-1 text-white font-bold "><a routerLink="/addTasjjjk">Service</a></li> -->
+    </ul>
+   </div>
