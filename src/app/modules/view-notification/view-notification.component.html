@@ -1,0 +1,100 @@
+<div class="relative flex flex-col flex-auto items-center pt-0" *transloco="let t; read:'viewNotifications'">
+    <div class="w-full max-w-3xl">
+        <div class="p-5 bg-layout-img">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center">
+                        <!-- <mat-icon class="icon-size-8 text-white mr-2" [svgIcon]="'heroicons_outline:bell'"></mat-icon> -->
+                    </div>
+                    <div>
+                        <div class="text-2xl font-semibold text-white leading-none w-full">
+                            {{ t('viewNotifications') }}
+                        </div>
+                    </div>
+                </div>
+                <!-- Close Icon -->
+                <a mat-icon-button class="ml-auto rounded-md">
+                    <!-- <mat-icon class="text-white bg-color" [svgIcon]="'heroicons_outline:x'"></mat-icon> -->
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="w-full mt-2 overflow-y-scroll h-[calc(100vh-13rem)] px-3 pt-0">
+        <div class="w-full flex justify-end" *ngIf="notificationList.length !== 0">
+            <!-- <button mat-flat-button [color]="'primary'" class="rounded-md" (click)="deleteAllNotification()">
+                <span>{{ t('clear') }}</span>
+            </button> -->
+        </div>
+        <div class="flex flex-col w-full">
+            <div class="flex flex-col w-full p-2 inline-flex items-start" fxLayoutGap="20">
+                <!-- <mat-divider class="w-full mb-2"></mat-divider> -->
+                <div class="flex flex-col w-full ml-2 items-center">
+                    <div class="flex flex-row w-full">
+                        <!-- Notification Icon -->
+                        <!-- <div class="relative flex mr-4 overflow-hidden">
+                            <mat-icon *ngIf="notification.type === 'New Customer'" svgIcon="heroicons_outline:user"
+                                class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon *ngIf="notification.type === 'Content validation'" svgIcon="mat_outline:security"
+                                class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon
+                                *ngIf="notification.type === 'New Campaign' || notification.type === 'Ended campaigns'"
+                                svgIcon="heroicons_outline:speakerphone" class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon
+                                *ngIf="notification.type === 'New Subscription' || notification.type === 'Closed subscriptions'"
+                                svgIcon="heroicons_outline:pencil-alt" class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon *ngIf="notification.type === 'Overdue invoices'"
+                                svgIcon="heroicons_outline:document-text" class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon *ngIf="notification.type === 'New advertisement'"
+                                svgIcon="heroicons_outline:document-text" class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon *ngIf="notification.type === 'Payment mismatches'" svgIcon="mat_outline:payment"
+                                class="mr-1 icon-size-6 items-start"></mat-icon>
+                            <mat-icon *ngIf="notification.type === 'New Case'" svgIcon="heroicons_outline:document-duplicate"
+                                class="mr-1 icon-size-6 items-start"></mat-icon>
+                        </div> -->
+                        <!-- Notification type, message and creationDate -->
+                        <div class="flex flex-col flex-grow">
+                            <span class="font-semibold">ff </span>
+                            <div class="flex items-center  mt-3">
+                                <div class="leading-tight ml-3">
+                                    <span>dd</span>
+                                </div>
+                            </div>
+                            <div class="flex text-xs sm:text-sm items-center ml-3 mt-2">
+                                <!-- <mat-icon class="icon-size-4 mr-1" [svgIcon]="'heroicons_outline:clock'"></mat-icon> -->
+                                <p>jsrf</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col ml-auto">
+                            <!-- Indicator -->
+                            <button class="w-6 h-6 min-h-6" >
+                                <span class="w-2 h-2 rounded-full bg-primary"></span>
+                            </button>
+                            <!-- <button class="w-6 h-6 min-h-6" mat-icon-button *ngIf="notification.status === 'Read'"
+                                (click)="updateNotification(notification,'New')">
+                                <span class="w-2 h-2 rounded-full bg-gray-400"></span>
+                            </button> -->
+                            <!-- Delete Notification -->
+                            <!-- <button aria-label="Clear" class="w-6 h-6 min-h-6" mat-icon-button
+                                (click)="deleteNotification(notification)" [matTooltip]="'Remove'">
+                                <mat-icon class="icon-size-4">close</mat-icon>
+                            </button> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col w-full body-layout-box-for-overlay-screen">
+            <div class="p-8 sm:p-8 text-1xl font-semibold tracking-tight text-center">
+                {{ t('noNotifications') }}
+            </div>
+        </div>
+        <!-- <mat-divider class="w-full"></mat-divider> -->
+    </div>
+</div>
+<div class="flex items-center border-t justify-end py-2 bg-white mt-3 ml-1 overlay-screen-bottom-btn-box">
+    <div class="flex items-center justify-end">
+        <button class="mr-2 rounded-md">
+            <!-- <span class="mr-1">{{ t('close') }}</span> -->
+        </button>
+    </div>
+</div>

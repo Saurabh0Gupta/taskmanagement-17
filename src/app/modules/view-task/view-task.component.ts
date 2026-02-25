@@ -128,7 +128,6 @@ export class ViewTaskComponent implements OnInit{
   }
   
   onDeleteTask(row: any): void {
-    debugger
     console.log('Delete clicked', row);
     this._taskService.DeleteTask(row).subscribe((res)=>{
       console.log(res);

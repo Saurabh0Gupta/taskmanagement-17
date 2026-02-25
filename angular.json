@@ -69,7 +69,8 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "buildTarget": "taskmanagement-17:build"
+            "buildTarget": "taskmanagement-17:build",
+            "port": 4201
           }
         },
         "test": {
