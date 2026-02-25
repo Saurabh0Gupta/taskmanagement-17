@@ -1,0 +1,39 @@
+  
+<!-- Notification Icon -->
+<div class="relative">
+    <button (click)="openPanel()" #notificationsOrigin>
+        <ng-container *ngIf="unreadCount > 0">
+            <span class="absolute top-0 right-0 left-0 flex items-center justify-center h-3">
+                <span
+                    class="flex items-center justify-center shrink-0 min-w-4 h-4 px-1 ml-4 mt-2.5 rounded-full bg-teal-600 text-indigo-50 text-xs font-medium">
+                    {{unreadCount}}
+                </span>
+            </span>
+        </ng-container>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+    </button> 
+  
+    <!-- Notification Popup -->
+    <div *ngIf="isNotificationShow"
+         class="absolute right-0 mt-2 w-80 bg-white shadow-lg rounded-lg p-4 border border-gray-200 animate-fade-in">
+      
+      <!-- Header -->
+      <div class="flex justify-between items-center border-b pb-2">
+        <h2 class="text-lg font-semibold">Notifications</h2>
+        <button (click)="closeNotification()" class="text-gray-500 hover:text-gray-700">&times;</button>
+      </div>
+  
+      <!-- Notifications List -->
+      <div class="mt-2 space-y-2 max-h-64 overflow-y-auto">
+        <div *ngFor="let notification of notifications" class="p-2 border-b last:border-none">
+          <p class="text-sm font-medium">{{ notification.message }}</p>
+          <div class="flex justify-between text-xs text-gray-500">
+            <span>Status: {{ notification.status }}</span>
+            <span>{{ notification.creationDate | date:'short' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+

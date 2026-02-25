@@ -1,6 +1,6 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { catchError, Observable, of, Subject, switchMap, throwError } from 'rxjs';
+import { Injectable } from '@angular/core';
+import { Observable, of, switchMap } from 'rxjs';
 import { environment } from '../Environment/environment';
 
 @Injectable({
@@ -8,25 +8,22 @@ import { environment } from '../Environment/environment';
 })
 export class TaskService {
 
-  constructor(private _http:HttpClient) { }
+  constructor(private _http: HttpClient) { }
 
   CreateTask(data: any): Observable<any> {
-    return this._http.post(environment.APIUrl+"createTask", data)
+    return this._http.post(environment.APIUrl + "createTask", data)
   }
 
-  GetAllTask(pageSize:any,pageNumber: any, searchText: string, sortBy: any,  sortOrder: any) : Observable<any> {
+  GetAllTask(pageSize: any, pageNumber: any, searchText: string, sortBy: any, sortOrder: any): Observable<any> {
     // return this._http.get(environment.APIUrl+"GetAllTasks?PageNumber=1&SortBy=title&SortOrder=")
-
     var url = environment.APIUrl + "GetAllTasks?";
-    
-    
     if (pageNumber >= 0) {
-      if(pageNumber ==0){
+      if (pageNumber == 0) {
         url += "PageNumber=" + 1;
-      }else{
+      } else {
         url += "PageNumber=" + pageNumber;
       }
-      
+
     }
     if (searchText) {
       url += "&SearchText=" + searchText;
@@ -40,25 +37,23 @@ export class TaskService {
     if (sortOrder >= 0) {
       url += "&SortOrder=" + sortOrder;
     }
-
+    // switchMap is used when you need to switch from one observable to another inner observable.
     return this._http.get(url).pipe(
-      switchMap((response: any) => {
+      switchMap((response: any) => { 
         return of(response);
       })
     );
   }
 
-  GetTaskById(taskId: number): Observable<any>{
-    return this._http.post(environment.APIUrl+"GetTaskById/"+taskId,taskId)
+  GetTaskById(taskId: number): Observable<any> {
+    return this._http.post(environment.APIUrl + "GetTaskById/" + taskId, taskId)
   }
 
-  UpdateTask(data: any): Observable<any>{
-    
-    return this._http.put(environment.APIUrl+"updateTask", data)
+  UpdateTask(data: any): Observable<any> {
+    return this._http.put(environment.APIUrl + "updateTask", data)
   }
 
-  DeleteTask(taskId: number): Observable<any>{
-    debugger
-    return this._http.delete(environment.APIUrl+"deleteTask/"+taskId);
+  DeleteTask(taskId: number): Observable<any> {
+    return this._http.delete(environment.APIUrl + "deleteTask/" + taskId);
   }
 }

@@ -1,6 +1,6 @@
 <app-header></app-header>
-<div class="w-full h-[5rem] px-4 pt-2 rounded-sm">
-    <mat-form-field>
+<div class="w-full px-4 pt-2 rounded-sm h-70">
+    <mat-form-field #SearchForm>
       <input matInput type="text" placeholder="Search Task" [(ngModel)]="searchText" (input)="(getInputValue($event))" [ngModelOptions]="{standalone:true}">
           <button *ngIf="searchText" matSuffix mat-icon-button aria-label="Clear" (click)="searchText='';unFocus; getTaskList(null, true);">
       <mat-icon  class="icon-size-3" >close</mat-icon>
